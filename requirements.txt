@@ -1,0 +1,14 @@
+numpy
+scikit-learn
+matplotlib
+fastapi
+uvicorn
+huggingface_hub
+pyarrow
+pytest
+httpx
+# fine-tuning and transformer detectors (CUDA build: pip install torch --index-url https://download.pytorch.org/whl/cu124)
+torch
+transformers
+sentencepiece
+protobuf

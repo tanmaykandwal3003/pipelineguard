@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 780" width="1200" height="780" font-family="Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#333"/>
+    </marker>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#000" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="780" fill="#ffffff"/>
+
+  <!-- Arrows (drawn first so boxes sit on top) -->
+  <g stroke="#333" stroke-width="2" fill="none" marker-end="url(#arrow)">
+    <!-- Row 1 horizontal -->
+    <line x1="320" y1="100" x2="456" y2="100"/>
+    <line x1="740" y1="100" x2="876" y2="100"/>
+    <!-- Row 1 -> Row 2 -->
+    <line x1="180" y1="155" x2="180" y2="226"/>
+    <line x1="600" y1="155" x2="600" y2="226"/>
+    <line x1="1020" y1="155" x2="1020" y2="226"/>
+    <!-- Row 2 -> Decision -->
+    <line x1="200" y1="335" x2="420" y2="416"/>
+    <line x1="600" y1="335" x2="600" y2="416"/>
+    <line x1="1000" y1="335" x2="780" y2="416"/>
+    <!-- Decision -> Row 4 -->
+    <line x1="500" y1="525" x2="380" y2="606"/>
+    <line x1="700" y1="525" x2="820" y2="606"/>
+    <!-- Relay -> Light -->
+    <line x1="520" y1="660" x2="676" y2="660"/>
+  </g>
+
+  <g filter="url(#shadow)" stroke-width="2">
+    <!-- Row 1 -->
+    <rect x="40"  y="45" width="280" height="110" rx="10" fill="#FDE3C4" stroke="#D98A2B"/>
+    <rect x="460" y="45" width="280" height="110" rx="10" fill="#FFFFFF" stroke="#8A9499"/>
+    <rect x="880" y="45" width="280" height="110" rx="10" fill="#FDE3C4" stroke="#D98A2B"/>
+    <!-- Row 2 -->
+    <rect x="30"  y="230" width="300" height="105" rx="10" fill="#E3F5E6" stroke="#3FA45B"/>
+    <rect x="450" y="230" width="300" height="105" rx="10" fill="#E3F5E6" stroke="#3FA45B"/>
+    <rect x="870" y="230" width="300" height="105" rx="10" fill="#E3F5E6" stroke="#3FA45B"/>
+    <!-- Row 3 -->
+    <rect x="300" y="420" width="600" height="105" rx="10" fill="#FFF4C2" stroke="#D4A82A"/>
+    <!-- Row 4 -->
+    <rect x="200" y="610" width="320" height="100" rx="10" fill="#FCE1E1" stroke="#B83A3A"/>
+    <rect x="680" y="610" width="320" height="100" rx="10" fill="#FCE1E1" stroke="#B83A3A"/>
+  </g>
+
+  <g fill="#1F2328" font-size="19" text-anchor="middle">
+    <!-- Row 1 -->
+    <text x="180" y="78"  font-weight="bold">ESP32 A</text>
+    <text x="180" y="102">(Transmitter)</text>
+    <text x="180" y="126">ESP-NOW broadcast</text>
+    <text x="180" y="146" font-size="16" fill="#555">~100 pkt/s, Ch.11 HT20</text>
+
+    <text x="600" y="96"  font-weight="bold">Wireless Propagation Path</text>
+    <text x="600" y="122" font-size="17" fill="#555">(interrupted by occupant)</text>
+
+    <text x="1020" y="80"  font-weight="bold">ESP32 B</text>
+    <text x="1020" y="104">(Receiver)</text>
+    <text x="1020" y="130" font-size="17" fill="#555">CSI capture + sender filtering</text>
+
+    <!-- Row 2 -->
+    <text x="180" y="276" font-weight="bold">PIR Sensor</text>
+    <text x="180" y="302" font-size="17" fill="#555">(motion / infrared)</text>
+
+    <text x="600" y="276" font-weight="bold">HC-SR04 Ultrasonic</text>
+    <text x="600" y="302" font-size="17" fill="#555">(distance)</text>
+
+    <text x="1020" y="276" font-weight="bold">CSI Amplitude /</text>
+    <text x="1020" y="302" font-weight="bold" font-size="18">Baseline-Deviation Analysis</text>
+
+    <!-- Row 3 -->
+    <text x="600" y="466" font-size="21" font-weight="bold">Occupancy Decision Logic</text>
+    <text x="600" y="494" font-size="18">PIR  OR  Ultrasonic  OR  CSI-change</text>
+
+    <!-- Row 4 -->
+    <text x="360" y="654" font-weight="bold">Relay Module</text>
+    <text x="360" y="680" font-size="17" fill="#555">(active-low)</text>
+
+    <text x="840" y="654" font-weight="bold">Classroom Light</text>
+    <text x="840" y="680" font-size="17" fill="#555">(actuator)</text>
+  </g>
+</svg>

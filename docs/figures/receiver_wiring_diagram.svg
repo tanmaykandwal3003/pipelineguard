@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 690" width="1300" height="690" font-family="Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#333"/>
+    </marker>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#000" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+
+  <rect width="1300" height="690" fill="#ffffff"/>
+
+  <!-- Title -->
+  <text x="40" y="44" font-size="24" font-weight="bold" fill="#1F2328">Fig. 3.2  Receiver-side sensor and actuator connections (ESP32 B)</text>
+
+  <!-- 5 V rail -->
+  <g stroke="#B83A3A" stroke-width="2.5" fill="none">
+    <polyline points="40,375 40,110 990,110 990,326"/>
+    <line x1="40" y1="215" x2="76" y2="215"/>
+    <line x1="40" y1="375" x2="76" y2="375"/>
+  </g>
+  <g fill="#B83A3A">
+    <circle cx="40" cy="215" r="4.5"/>
+    <circle cx="40" cy="110" r="4.5"/>
+    <circle cx="990" cy="110" r="4.5"/>
+  </g>
+  <g fill="#B83A3A" font-size="16">
+    <text x="60" y="98" font-weight="bold">5 V / VIN rail</text>
+    <text x="180" y="98">→  PIR VCC,  HC-SR04 VCC,  Relay VCC</text>
+    <text x="48" y="207" font-size="14">VCC</text>
+    <text x="48" y="367" font-size="14">VCC</text>
+    <text x="998" y="200" font-size="14">VCC</text>
+  </g>
+
+  <!-- Signal wires -->
+  <g stroke="#333" stroke-width="2" fill="none">
+    <!-- PIR OUT -> GPIO 27 -->
+    <polyline points="340,215 485,215 485,330 516,330" marker-end="url(#arrow)"/>
+    <!-- GPIO 4 -> TRIG -->
+    <line x1="520" y1="375" x2="344" y2="375" marker-end="url(#arrow)"/>
+    <!-- ECHO -> divider -->
+    <line x1="210" y1="420" x2="210" y2="506" marker-end="url(#arrow)"/>
+    <!-- divider out -> GPIO 18 -->
+    <polyline points="340,575 485,575 485,420 516,420" marker-end="url(#arrow)"/>
+    <!-- GPIO 26 -> IN1 -->
+    <line x1="800" y1="380" x2="896" y2="380" marker-end="url(#arrow)"/>
+    <!-- Relay contacts -> Light -->
+    <line x1="1080" y1="380" x2="1126" y2="380" marker-end="url(#arrow)"/>
+  </g>
+  <g fill="#1F2328" font-size="15">
+    <text x="352" y="206">OUT → GPIO 27</text>
+    <text x="356" y="366">TRIG ← GPIO 4</text>
+    <text x="220" y="470">ECHO (5 V)</text>
+    <text x="352" y="566">Vout → GPIO 18</text>
+    <text x="848" y="370" text-anchor="middle">GPIO 26</text>
+    <text x="848" y="400" text-anchor="middle">→ IN1</text>
+    <text x="1103" y="370" text-anchor="middle" font-size="13">NO</text>
+  </g>
+
+  <!-- Boxes -->
+  <g filter="url(#shadow)" stroke-width="2">
+    <rect x="80"  y="170" width="260" height="90"  rx="10" fill="#E3F5E6" stroke="#3FA45B"/>
+    <rect x="80"  y="330" width="260" height="90"  rx="10" fill="#E3F5E6" stroke="#3FA45B"/>
+    <rect x="80"  y="510" width="260" height="130" rx="10" fill="#FFF4C2" stroke="#D4A82A"/>
+    <rect x="520" y="295" width="280" height="170" rx="10" fill="#FDE3C4" stroke="#D98A2B"/>
+    <rect x="900" y="330" width="180" height="100" rx="10" fill="#FCE1E1" stroke="#B83A3A"/>
+    <rect x="1130" y="340" width="130" height="80" rx="10" fill="#FCE1E1" stroke="#B83A3A"/>
+  </g>
+
+  <g fill="#1F2328" font-size="19" text-anchor="middle">
+    <text x="210" y="222" font-weight="bold">PIR Sensor</text>
+
+    <text x="210" y="370" font-weight="bold">HC-SR04</text>
+    <text x="210" y="395" font-size="17" fill="#555">Ultrasonic</text>
+
+    <text x="210" y="546" font-weight="bold">Voltage Divider</text>
+    <text x="210" y="574" font-size="15" fill="#555">ECHO –1.2 kΩ– node –2.2 kΩ– GND</text>
+    <text x="210" y="602" font-size="16">Vout ≈ 3.24 V</text>
+
+    <text x="660" y="370" font-size="22" font-weight="bold">ESP32 B</text>
+    <text x="660" y="400" font-size="17" fill="#555">(Receiver / Controller)</text>
+
+    <text x="990" y="374" font-weight="bold">Relay Module</text>
+    <text x="990" y="400" font-size="16" fill="#555">(active-low)</text>
+
+    <text x="1195" y="387" font-weight="bold">Light</text>
+  </g>
+
+  <!-- Legend -->
+  <g font-size="15" fill="#1F2328">
+    <line x1="520" y1="560" x2="560" y2="560" stroke="#B83A3A" stroke-width="2.5"/>
+    <text x="572" y="565">5 V supply</text>
+    <line x1="520" y1="592" x2="560" y2="592" stroke="#333" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="572" y="597">Signal (arrow = direction)</text>
+    <text x="520" y="630" fill="#555">All modules share a common GND with ESP32 B.</text>
+  </g>
+</svg>

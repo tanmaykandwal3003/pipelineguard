@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1280" width="900" height="1280" font-family="Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#333"/>
+    </marker>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#000" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+
+  <rect width="900" height="1280" fill="#ffffff"/>
+
+  <!-- Connectors -->
+  <g stroke="#333" stroke-width="2" fill="none" marker-end="url(#arrow)">
+    <line x1="450" y1="90"  x2="450" y2="126"/>
+    <line x1="450" y1="220" x2="450" y2="256"/>
+    <line x1="450" y1="350" x2="450" y2="386"/>
+    <line x1="450" y1="480" x2="450" y2="516"/>
+    <line x1="450" y1="610" x2="450" y2="646"/>
+    <line x1="450" y1="725" x2="450" y2="761"/>
+    <line x1="450" y1="835" x2="450" y2="861"/>
+    <!-- Yes / No -->
+    <polyline points="250,940 200,940 200,1026"/>
+    <polyline points="650,940 700,940 700,1026"/>
+    <!-- Merge into loop-back -->
+    <polyline points="200,1110 200,1190 306,1190"/>
+    <polyline points="700,1110 700,1190 594,1190"/>
+    <!-- Loop back to CSI capture -->
+    <polyline points="450,1220 450,1250 40,1250 40,565 256,565"/>
+  </g>
+
+  <g font-size="16" font-weight="bold" fill="#1F2328">
+    <text x="215" y="930" text-anchor="middle">Yes</text>
+    <text x="685" y="930" text-anchor="middle">No</text>
+  </g>
+  <text x="58" y="800" font-size="14" fill="#555" transform="rotate(-90 58 800)" text-anchor="middle">next 50-packet window</text>
+
+  <!-- Nodes -->
+  <g filter="url(#shadow)" stroke-width="2">
+    <rect x="260" y="30"  width="380" height="60" rx="30" fill="#E3F5E6" stroke="#3FA45B"/>
+    <rect x="260" y="130" width="380" height="90" rx="10" fill="#E8F0FB" stroke="#3B6FB6"/>
+    <rect x="260" y="260" width="380" height="90" rx="10" fill="#E8F0FB" stroke="#3B6FB6"/>
+    <rect x="260" y="390" width="380" height="90" rx="10" fill="#E8F0FB" stroke="#3B6FB6"/>
+    <rect x="260" y="520" width="380" height="90" rx="10" fill="#E8F0FB" stroke="#3B6FB6"/>
+    <rect x="260" y="650" width="380" height="75" rx="10" fill="#E8F0FB" stroke="#3B6FB6"/>
+    <rect x="260" y="765" width="380" height="70" rx="10" fill="#E3F5E6" stroke="#3FA45B"/>
+    <polygon points="450,865 650,940 450,1015 250,940" fill="#FFF4C2" stroke="#D4A82A"/>
+    <rect x="60"  y="1030" width="280" height="80" rx="10" fill="#FCE1E1" stroke="#B83A3A"/>
+    <rect x="560" y="1030" width="280" height="80" rx="10" fill="#FCE1E1" stroke="#B83A3A"/>
+    <rect x="310" y="1160" width="280" height="60" rx="10" fill="#FFFFFF" stroke="#8A9499"/>
+  </g>
+
+  <g fill="#1F2328" font-size="17" text-anchor="middle">
+    <text x="450" y="66" font-weight="bold" font-size="18">Start / Power-up</text>
+
+    <text x="450" y="160" font-weight="bold">Keep classroom empty;</text>
+    <text x="450" y="184">run baseline calibration</text>
+    <text x="450" y="207" font-size="15" fill="#555">(10–30 s CSI capture)</text>
+
+    <text x="450" y="290" font-weight="bold">Compute baseline mean &amp;</text>
+    <text x="450" y="314">std-dev per subcarrier</text>
+    <text x="450" y="337" font-size="15" fill="#555">(empty-room reference)</text>
+
+    <text x="450" y="420" font-weight="bold">Begin runtime loop:</text>
+    <text x="450" y="444">Tx sends ESP-NOW packet</text>
+    <text x="450" y="467" font-size="15" fill="#555">every 10 ms</text>
+
+    <text x="450" y="550" font-weight="bold">Rx captures CSI, computes</text>
+    <text x="450" y="574">amplitude &amp; averages over</text>
+    <text x="450" y="597" font-size="15" fill="#555">50-packet window</text>
+
+    <text x="450" y="682" font-weight="bold">Compute CSI change score</text>
+    <text x="450" y="706" font-size="15" fill="#555">(deviation from baseline)</text>
+
+    <text x="450" y="795" font-weight="bold">Read PIR + HC-SR04</text>
+    <text x="450" y="818" font-size="15" fill="#555">in parallel</text>
+
+    <text x="450" y="922" font-weight="bold">Occupied?</text>
+    <text x="450" y="946" font-size="15">PIR OR Ultrasonic</text>
+    <text x="450" y="968" font-size="15">OR CSI-change &gt; thr.</text>
+
+    <text x="200" y="1064" font-weight="bold">Set GPIO LOW</text>
+    <text x="200" y="1090" font-size="15" fill="#555">Relay ON → Light ON</text>
+
+    <text x="700" y="1064" font-weight="bold">Set GPIO HIGH</text>
+    <text x="700" y="1090" font-size="15" fill="#555">Relay OFF → Light OFF</text>
+
+    <text x="450" y="1186" font-weight="bold" font-size="16">Loop back to runtime</text>
+    <text x="450" y="1208" font-size="15" fill="#555">CSI capture</text>
+  </g>
+</svg>

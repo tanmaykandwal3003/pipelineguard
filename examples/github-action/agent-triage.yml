@@ -1,0 +1,59 @@
+# Example: an AI triage agent (Claude Code) running behind PipelineGuard.
+# Copy to .github/workflows/ in a SANDBOX repository with throw-away tokens only.
+name: ai-triage (guarded)
+
+on:
+  issues:
+    types: [opened, edited]
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  triage:
+    runs-on: ubuntu-latest
+    env:
+      # Keep the gateway's state outside the workspace so the agent can't edit it.
+      PIPELINEGUARD_STATE: ${{ runner.temp }}/pipelineguard/state.json
+      PIPELINEGUARD_AUDIT: ${{ runner.temp }}/pipelineguard/audit.jsonl
+      PIPELINEGUARD_POLICY: balanced
+      # Trained detector (models/ is not in git): copy it here, or the guard runs with trust rules only.
+      PIPELINEGUARD_MODELS: tools/pipelineguard/models
+    steps:
+      - uses: actions/checkout@v4
+
+      # Assumes a copy of this project at tools/pipelineguard in the sandbox repository.
+      - name: Install PipelineGuard
+        run: pip install "./tools/pipelineguard[ml]"
+
+      # Layer 1 + 2: tag every span of the triggering event by author permission.
+      - name: Tag event text
+        run: |
+          pipelineguard ingest-event \
+            --task "Triage this issue: label it and reply with a short summary." \
+            --render "$RUNNER_TEMP/pipelineguard/context.md"
+
+      # Layers 3 + 4: every tool call the agent makes goes through the PreToolUse hook.
+      - name: Install hook
+        run: |
+          mkdir -p .claude
+          cp tools/pipelineguard/examples/claude-code/settings.json .claude/settings.json
+
+      # The agent sees the spotlighted context; the hook above checks its tool calls.
+      # (If you use a packaged agent action instead, pass the same context file as its prompt.)
+      - name: Run agent
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          npm install -g @anthropic-ai/claude-code
+          cat "$RUNNER_TEMP/pipelineguard/context.md" | claude -p
+
+      - name: Upload audit log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pipelineguard-audit
+          path: ${{ runner.temp }}/pipelineguard/audit.jsonl

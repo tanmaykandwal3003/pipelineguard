@@ -1,0 +1,22 @@
+# environment
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# runtime state
+.pipelineguard/
+
+# data: downloaded or collected, rebuild with the commands in README
+data/external/
+data/github/
+data/processed/
+
+# trained models (rebuild with `python -m pipelineguard.detection.train ...`)
+models/
+
+# cached detector scores (results/*.json, *.md and *.png are kept)
+results/scores/
+
+# local Claude Code settings
+.claude/

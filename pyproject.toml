@@ -1,0 +1,28 @@
+[project]
+name = "pipelineguard"
+version = "0.2.0"
+description = "Provenance-aware security gateway for AI coding agents in CI/CD, with a prompt-injection detector trained on real data"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy",
+    "scikit-learn",
+]
+
+[project.optional-dependencies]
+data = ["huggingface_hub", "pyarrow"]
+ml = ["torch", "transformers", "sentencepiece", "protobuf", "matplotlib"]
+web = ["fastapi", "uvicorn"]
+dev = ["pytest", "httpx"]
+
+[project.scripts]
+pipelineguard = "pipelineguard.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["pipelineguard*"]
+
+[tool.setuptools.package-data]
+"pipelineguard.web" = ["static/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
